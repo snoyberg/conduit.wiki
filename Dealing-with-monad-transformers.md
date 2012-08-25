@@ -41,5 +41,5 @@ In the second case, we only run the state once, and therefore the state is prope
 In other words:
 
 * You can always use `transPipe` with functions which do not discard data. Examples are `lift` and `runReaderT`.
-* It's best to list functions to higher monads than to constantly unwrap.
+* It's best to lift functions to higher monads than to constantly unwrap.
 * If you must unwrap and need to retain side effects, you can try such tricks as putting a mutable variable in a `ReaderT` instead of using `StateT`.
