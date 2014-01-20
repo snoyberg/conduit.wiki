@@ -1,3 +1,5 @@
+__NOTE:__ Since conduit 1.0.11, the monad transformer situation is much improved due to the Data.Conduit.Lift module. For more information, see [the announcement blog post](http://www.yesodweb.com/blog/2014/01/conduit-transformer-exception).
+
 conduit provides the `transPipe` function in order to allow pipes with different underlying monads to interact. However, some of the semantics of this function are surprising. In particular, it will run the monad modification function multiple times. This means that if you use `transPipe` to unwrap a monad, side effects will be thrown away. Perhaps an example will demonstrate best:
 
 ```haskell
