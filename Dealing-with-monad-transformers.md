@@ -1,7 +1,6 @@
 conduit provides the `transPipe` function in order to allow pipes with different underlying monads to interact. However, some of the semantics of this function are surprising. In particular, it will run the monad modification function multiple times. This means that if you use `transPipe` to unwrap a monad, side effects will be thrown away. Perhaps an example will demonstrate best:
 
-~~~haskell
-
+```haskell
 {-# LANGUAGE OverloadedStrings #-}
 import Data.Conduit
 import qualified Data.Conduit.List as CL
@@ -25,7 +24,7 @@ main = do
     y <- flip evalStateT 1
        $ transPipe lift source $$ replaceNum =$ CL.consume
     print y
-~~~
+```
 
 The output from this program is:
 
